@@ -199,6 +199,7 @@ test.describe("Registration Actions", () => {
       await registrationPageObject.getMyProfileButton().click();
       await registrationPageObject.getLogoutButton().click();
       await expect(page).toHaveURL(/\/$/);
+      console.log(`Created user with email: ${createdEmail}`);
     });
   });
 
