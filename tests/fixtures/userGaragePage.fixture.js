@@ -5,7 +5,7 @@ export const test = base.extend({
   userGaragePage: async ({ page }, use) => {
     const userGaragePage = new GaragePage(page);
     await userGaragePage.open();
-    await userGaragePage.getMyProfileButton().click();
+    await userGaragePage.getProfileSideMenuButton().click();
     await use(userGaragePage);
   },
 });

@@ -77,4 +77,9 @@ export class RegistrationPage extends BasePage {
   getLogoutButton() {
     return this.page.getByRole("button", { name: "Logout" });
   }
+
+  getProfileSideMenuButton() {
+    return this.page.locator('[routerlink="profile"]');
+  }
+  
 }

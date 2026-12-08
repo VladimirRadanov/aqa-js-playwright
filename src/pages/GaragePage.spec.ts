@@ -8,4 +8,17 @@ export class GaragePage extends BasePage {
   getMyProfileButton() {
     return this.page.getByRole("button", { name: "My profile" });
   }
+
+  getProfileSideMenuButton() {
+    return this.page.locator('[routerlink="profile"]');
+  }
+
+  getProfileDropdownButton() {
+    return this.page.locator("a.dropdown-item[href='/panel/profile']");
+  }
+
+  getProfileName() {
+    return this.page.locator("p.profile_name.display-4");
+  }
+
 }
