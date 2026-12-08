@@ -3,6 +3,8 @@ import { RegistrationPage } from "../../src/pages/RegistrationPage.spec";
 import { GaragePage } from "../../src/pages/GaragePage.spec";
 
 test.describe("Lesson 29 Interceptor", () => {
+  test.describe.configure({ timeout: 15_000 });
+
   test.beforeEach(async ({ page }) => {
     const registrationPage = new RegistrationPage(page);
     await registrationPage.open();
@@ -29,7 +31,7 @@ test.describe("Lesson 29 Interceptor", () => {
       await route.fulfill({ response, json: profile });
     });
 
-    await page.reload();
+    await page.reload({ waitUntil: "domcontentloaded" });
     await expect(garegePage.getProfileName()).toHaveText("Stanislav Taran");
   });
 });
