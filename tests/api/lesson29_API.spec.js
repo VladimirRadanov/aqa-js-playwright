@@ -18,8 +18,6 @@ test.describe("Lesson 29 Interceptor", () => {
   test("intercept user name in the profile", async ({ page }) => {
     const garegePage = new GaragePage(page);
     await garegePage.getProfileSideMenuButton().click();
-    await garegePage.getProfileSideMenuButton().click();
-    await garegePage.getProfileSideMenuButton().click();
     await expect(page).toHaveURL(/\/panel\/profile/);
     await expect(garegePage.getProfileName()).toHaveText("John Doe");
 
@@ -31,8 +29,7 @@ test.describe("Lesson 29 Interceptor", () => {
       await route.fulfill({ response, json: profile });
     });
 
-    // await page.reload();
-    await garegePage.page.reload();
+    await page.reload();
     await expect(garegePage.getProfileName()).toHaveText("Stanislav Taran");
   });
 });
@@ -41,7 +38,7 @@ test.describe("Car API", () => {
   test.beforeEach(async ({ request }) => {
     const response = await request.post("/api/auth/signin", {
       data: {
-        email: "user1796579956874@example.com",
+        email: "user1796756242905@example.com",
         password: "Password1",
         remember: false,
       },

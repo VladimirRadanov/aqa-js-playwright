@@ -10,7 +10,7 @@ export class GaragePage extends BasePage {
   }
 
   getProfileSideMenuButton() {
-    return this.page.locator("a.sidebar_btn[href='/panel/profile']");
+    return this.page.locator('[routerlink="profile"]');
   }
 
   getProfileDropdownButton() {
