@@ -31,7 +31,8 @@ test.describe("Lesson 29 Interceptor", () => {
       await route.fulfill({ response, json: profile });
     });
 
-    await page.reload();
+    // await page.reload();
+    await garegePage.page.reload();
     await expect(garegePage.getProfileName()).toHaveText("Stanislav Taran");
   });
 });
@@ -82,5 +83,5 @@ test.describe("Car API", () => {
     const body = await response.json();
     expect(body.status).toBe("error");
   });
-  
+
 });
